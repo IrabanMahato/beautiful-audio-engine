@@ -32,6 +32,19 @@ It lands in `venv/lib/python3.12/site-packages/beautifulaudio/` — nothing is
 added to your project folder. Your bot's code and the engine's code stay
 separate, so updating the engine never touches your own files.
 
+### Pin a version
+
+Both commands above install whatever is on `main` at that moment, and `main`
+moves. On a bot that has to keep running, pin a release instead:
+
+```bash
+pip install git+https://github.com/IrabanMahato/beautiful-audio-engine.git@v0.1.0
+```
+
+A tag never changes, so the bot keeps the exact code it was tested against. To
+move to a newer release later, run the same command with the new tag — read
+[CHANGELOG.md](../CHANGELOG.md) first to see what changed.
+
 If you also want AI karaoke:
 
 ```bash
