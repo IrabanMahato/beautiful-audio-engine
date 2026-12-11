@@ -23,8 +23,8 @@ pip install git+https://github.com/IrabanMahato/beautiful-audio-engine.git
 From inside a bot:
 
 ```bash
-cd /root/UniversalMusic
-source venv/bin/activate
+cd /root/your-bot           # your bot's folder
+source venv/bin/activate    # your bot's venv
 pip install git+https://github.com/IrabanMahato/beautiful-audio-engine.git
 ```
 
