@@ -98,7 +98,7 @@ behind it in `tests/integration/`.
 ### Install on a server (into a bot)
 
 ```bash
-cd /root/UniversalMusic
+cd /root/beautiful-audio-engine
 source venv/bin/activate
 pip install git+https://github.com/IrabanMahato/beautiful-audio-engine.git
 ```
