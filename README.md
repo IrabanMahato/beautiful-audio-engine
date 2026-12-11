@@ -131,6 +131,24 @@ Once, right after installing:
 python -m beautifulaudio jaanch
 ```
 
+### Updating
+
+```bash
+# move to a newer release
+pip install --force-reinstall git+https://github.com/IrabanMahato/beautiful-audio-engine.git@v0.2.0
+
+# or stay on the latest commit of main
+pip install --upgrade --force-reinstall git+https://github.com/IrabanMahato/beautiful-audio-engine.git
+```
+
+`--force-reinstall` is not optional here. Installing from git, pip compares
+version numbers, sees `0.1.0` against `0.1.0`, decides nothing has changed and
+reports *"already satisfied"* — even when the code behind the tag is different.
+That is a long afternoon lost to a bug you already fixed.
+
+Read [CHANGELOG.md](CHANGELOG.md) before moving, then run
+`python -m beautifulaudio jaanch` after, and restart the bot.
+
 ### Install on your own machine
 
 <img src="assets/install.svg" alt="Local installation" width="100%">
