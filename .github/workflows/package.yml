@@ -1,0 +1,59 @@
+# Copyright (c) 2026 Iraban Mahato
+# SPDX-License-Identifier: Apache-2.0
+#
+# Does the package actually build, and is it installable?
+#
+# This is a separate check because passing tests do not mean 'pip install'
+# will work. A file missing from MANIFEST.in, or something wrong in
+# pyproject.toml, still leaves the tests passing - they run from the repo,
+# not from the package.
+
+name: package
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build the package
+        run: |
+          python -m pip install --upgrade pip build
+          python -m build
+
+      - name: Install from the wheel
+        run: |
+          pip install dist/*.whl
+          python -c "from beautifulaudio import Engine; print(Engine())"
+
+      # LICENSE and NOTICE have to be in the package - Apache-2.0 requires
+      # it (sections 4(a) and 4(d)).
+      - name: Check LICENSE and NOTICE are packaged
+        run: |
+          python - <<'PY'
+          import glob, zipfile, sys
+          whl = glob.glob("dist/*.whl")[0]
+          names = zipfile.ZipFile(whl).namelist()
+          for needed in ("LICENSE", "NOTICE"):
+              if not any(needed in n for n in names):
+                  sys.exit(f"{needed} is missing from the package")
+          if not any(n.endswith("py.typed") for n in names):
+              sys.exit("py.typed is missing from the package")
+          print("all present")
+          PY
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/

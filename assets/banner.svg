@@ -1,0 +1,160 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     viewBox="0 0 1000 260" width="1000" height="260" role="img"
+     aria-label="Beautiful Audio Engine - an audio engine that measures a track before it plays it">
+  <title>Beautiful Audio Engine</title>
+
+  <style>
+    /* Sab animation CSS me hai, SMIL me nahi - GitHub par CSS zyada
+       bharosemand chalti hai, aur padhne me bhi saaf rehti hai. */
+    .bg      { fill: #0b0f14; }
+    .grid    { stroke: #16202b; stroke-width: 1; }
+    .title   { font: 700 33px ui-sans-serif, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+                fill: #7ee787; letter-spacing: 1.5px; }
+    .tag     { font: 400 14.5px ui-sans-serif, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+                fill: #8b949e; letter-spacing: .3px; }
+    .label   { font: 600 10px ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+                fill: #6e7b8b; letter-spacing: 1.4px; }
+    .val     { font: 700 15px ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+                fill: #f2cc60; }
+    .name    { font: 600 13px ui-sans-serif, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+                fill: #c9d4e0; }
+    .role    { font: 400 10.5px ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+                fill: #6e7b8b; letter-spacing: 1px; }
+
+    /* Poore banner ke border par ghoomti LIGHT YELLOW line.
+       pathLength se lambai 1000 maan li jati hai, chahe asli naap kuch bhi ho -
+       isse dash ka hisaab bilkul theek baithta hai aur chakkar me jhatka nahi
+       aata. */
+    .edge    { fill: none; stroke: #1c2630; stroke-width: 2; }
+    .edge-run{ fill: none; stroke: #ffe680; stroke-width: 2.2; stroke-linecap: round;
+                stroke-dasharray: 70 930; filter: url(#glowY);
+                animation: run 7s linear infinite; }
+
+    /* Photo ke chaukor par ghoomti LIGHT GREEN line */
+    .pic-edge{ fill: none; stroke: #1c2630; stroke-width: 2; }
+    .pic-run { fill: none; stroke: #9bf6a4; stroke-width: 2.6; stroke-linecap: round;
+                stroke-dasharray: 90 910; filter: url(#glowG);
+                animation: run 3.6s linear infinite; }
+    @keyframes run { to { stroke-dashoffset: -1000; } }
+
+    /* Signal chain - har dibba apni baari par jalta hai */
+    .stage   { fill: #1b2733; animation: lit 5.1s linear infinite; }
+    @keyframes lit {
+      0%, 6%   { fill: #9bf6a4; }
+      18%,100% { fill: #1b2733; }
+    }
+    .spark   { fill: #9bf6a4; filter: url(#glowG);
+                animation: slide 5.1s linear infinite; }
+    @keyframes slide { to { transform: translateX(448px); } }
+
+    /* Meter bharte hue */
+    .barbg   { fill: #16202b; }
+    .bar-l   { fill: #9bf6a4; animation: fillL 5.1s ease-in-out infinite; }
+    .bar-p   { fill: #ffe680; animation: fillP 5.1s ease-in-out infinite; }
+    @keyframes fillL { 0% { width: 0 } 45%,100% { width: 148px } }
+    @keyframes fillP { 0% { width: 0 } 60%,100% { width: 118px } }
+
+    /* Peeche dheemi si chalti lehar - taki pehli nazar me "audio" lage,
+       par banner par chhaye nahi */
+    .wave    { fill: none; stroke: #16222e; stroke-width: 2; }
+    .wave-a  { animation: drift 9s linear infinite; }
+    .wave-b  { animation: drift 14s linear infinite reverse; opacity: .6; }
+    @keyframes drift { to { transform: translateX(-240px); } }
+  </style>
+
+  <defs>
+    <filter id="glowG" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="3" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="glowY" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="2" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <clipPath id="picClip"><rect x="44" y="66" width="128" height="128" rx="8"/></clipPath>
+    <path id="waveA" d="M0 128 q 30 -26 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0
+                                  t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0
+                                  t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0"/>
+    <path id="waveB" d="M0 150 q 45 -16 90 0 t 90 0 t 90 0 t 90 0 t 90 0 t 90 0 t 90 0
+                                  t 90 0 t 90 0 t 90 0 t 90 0 t 90 0 t 90 0 t 90 0"/>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1000" height="260" rx="16"/>
+
+  <!-- halki si rack wali lakeerein -->
+  <g class="grid" opacity=".55">
+    <line x1="196" y1="40" x2="196" y2="220"/>
+    <line x1="700" y1="40" x2="700" y2="220"/>
+  </g>
+
+  <!-- peeche chalti lehar -->
+  <g clip-path="url(#picClip)"></g>
+  <g opacity=".85">
+    <g class="wave-a"><use href="#waveA" class="wave"/></g>
+    <g class="wave-b"><use href="#waveB" class="wave"/></g>
+  </g>
+
+  <!-- ===== photo + ghoomti light green line ===== -->
+  <image x="44" y="66" width="128" height="128" clip-path="url(#picClip)"
+         preserveAspectRatio="xMidYMid slice"
+         xlink:href="data:image/jpeg;base64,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"/>
+  <rect class="pic-edge" x="44" y="66" width="128" height="128" rx="8" pathLength="1000"/>
+  <rect class="pic-run"  x="44" y="66" width="128" height="128" rx="8" pathLength="1000"/>
+  <text class="name" x="108" y="214" text-anchor="middle">Iraban Mahato</text>
+  <text class="role" x="108" y="231" text-anchor="middle">BENGAL CODING STUDIO</text>
+
+  <!-- ===== naam ===== -->
+  <text class="title" x="232" y="86">BEAUTIFUL AUDIO ENGINE</text>
+  <text class="tag"   x="233" y="112">it measures a track before it plays it</text>
+
+  <!-- ===== 17 kadam ki chain ===== -->
+  <text class="label" x="232" y="152">SIGNAL CHAIN &#183; 17 STAGES</text>
+  <g>
+    <rect class="stage" x="232" y="170" width="20" height="14" rx="2" style="animation-delay:0.0s"/>
+    <rect class="stage" x="260" y="170" width="20" height="14" rx="2" style="animation-delay:0.3s"/>
+    <rect class="stage" x="288" y="170" width="20" height="14" rx="2" style="animation-delay:0.6s"/>
+    <rect class="stage" x="316" y="170" width="20" height="14" rx="2" style="animation-delay:0.9s"/>
+    <rect class="stage" x="344" y="170" width="20" height="14" rx="2" style="animation-delay:1.2s"/>
+    <rect class="stage" x="372" y="170" width="20" height="14" rx="2" style="animation-delay:1.5s"/>
+    <rect class="stage" x="400" y="170" width="20" height="14" rx="2" style="animation-delay:1.8s"/>
+    <rect class="stage" x="428" y="170" width="20" height="14" rx="2" style="animation-delay:2.1s"/>
+    <rect class="stage" x="456" y="170" width="20" height="14" rx="2" style="animation-delay:2.4s"/>
+    <rect class="stage" x="484" y="170" width="20" height="14" rx="2" style="animation-delay:2.7s"/>
+    <rect class="stage" x="512" y="170" width="20" height="14" rx="2" style="animation-delay:3.0s"/>
+    <rect class="stage" x="540" y="170" width="20" height="14" rx="2" style="animation-delay:3.3s"/>
+    <rect class="stage" x="568" y="170" width="20" height="14" rx="2" style="animation-delay:3.6s"/>
+    <rect class="stage" x="596" y="170" width="20" height="14" rx="2" style="animation-delay:3.9s"/>
+    <rect class="stage" x="624" y="170" width="20" height="14" rx="2" style="animation-delay:4.2s"/>
+    <rect class="stage" x="652" y="170" width="20" height="14" rx="2" style="animation-delay:4.5s"/>
+    <rect class="stage" x="680" y="170" width="20" height="14" rx="2" style="animation-delay:4.8s"/>
+  </g>
+  <g class="spark">
+    <rect x="232" y="167" width="20" height="20" rx="3" opacity=".55"/>
+  </g>
+  <g class="label" fill="#55616f">
+    <text x="232" y="204">CLEAN</text>
+    <text x="356" y="204">SHAPE</text>
+    <text x="480" y="204">CONTROL</text>
+    <text x="616" y="204">PROTECT</text>
+  </g>
+
+  <!-- ===== do meter ===== -->
+  <text class="label" x="730" y="86">LOUDNESS</text>
+  <rect class="barbg" x="730" y="94" width="148" height="9" rx="4.5"/>
+  <rect class="bar-l" x="730" y="94" width="0"  height="9" rx="4.5"/>
+  <text class="val"   x="890" y="103">-16.3</text>
+  <text class="label" x="730" y="129">TRUE PEAK</text>
+  <rect class="barbg" x="730" y="137" width="148" height="9" rx="4.5"/>
+  <rect class="bar-p" x="730" y="137" width="0"  height="9" rx="4.5"/>
+  <text class="val"   x="890" y="146">-2.6</text>
+
+  <g class="label" fill="#55616f">
+    <text x="730" y="175">TARGET -16 LUFS &#183; CEILING -2 dBTP</text>
+    <text x="730" y="194">MEASURED, NOT GUESSED</text>
+    <text x="730" y="213">APACHE-2.0 &#183; PYTHON 3.11+</text>
+  </g>
+
+  <!-- ===== bahar ka border + ghoomti light yellow line ===== -->
+  <rect class="edge"     x="8" y="8" width="984" height="244" rx="14" pathLength="1000"/>
+  <rect class="edge-run" x="8" y="8" width="984" height="244" rx="14" pathLength="1000"/>
+</svg>

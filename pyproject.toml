@@ -1,0 +1,71 @@
+# Copyright (c) 2026 Iraban Mahato
+# SPDX-License-Identifier: Apache-2.0
+
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "beautifulaudio"
+version = "0.1.0"
+description = "An audio engine that measures a track before it plays it"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "Apache-2.0" }
+authors = [{ name = "Iraban Mahato" }]
+keywords = [
+    "audio", "mastering", "loudness", "ebu-r128", "ffmpeg",
+    "telegram", "voice-chat", "karaoke", "dsp", "bpm",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Multimedia :: Sound/Audio",
+    "Topic :: Multimedia :: Sound/Audio :: Analysis",
+    "Topic :: Multimedia :: Sound/Audio :: Mixers",
+]
+
+# numpy is the only hard requirement. Without pymongo, measurements are
+# cached to disk, and without demucs the fast karaoke path still works -
+# so both are optional. ffmpeg does not come from pip; it has to be on
+# the system.
+dependencies = [
+    "numpy>=1.24",
+]
+
+[project.optional-dependencies]
+mongo = ["pymongo>=4.6"]
+separation = ["demucs>=4.0", "torch>=2.0"]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+beautifulaudio = "beautifulaudio.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/IrabanMahato/beautiful-audio-engine"
+Documentation = "https://github.com/IrabanMahato/beautiful-audio-engine/tree/main/docs"
+Issues = "https://github.com/IrabanMahato/beautiful-audio-engine/issues"
+Changelog = "https://github.com/IrabanMahato/beautiful-audio-engine/blob/main/CHANGELOG.md"
+
+[tool.setuptools.packages.find]
+include = ["beautifulaudio*"]
+
+[tool.setuptools.package-data]
+beautifulaudio = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# Async tests run without pytest-asyncio: tests/conftest.py has a small
+# hook that runs any test returning a coroutine through asyncio.run. That
+# saves an entire dependency, so running the tests on the VPS that hosts
+# the bot needs nothing extra installed.
+markers = [
+    "ffmpeg: this test cannot run without ffmpeg",
+    "dheema: this test is slow (it runs ffmpeg)",
+]
+filterwarnings = ["error::RuntimeWarning"]

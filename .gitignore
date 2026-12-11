@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.eggs/
+venv/
+.venv/
+
+# Test
+.pytest_cache/
+.coverage
+htmlcov/
+
+# The engine's own working files - these must never be committed
+audio_cache/
+*.wav
+*.opus
+*.mp3
+*.m4a
+*.flac
+
+# Editor
+.vscode/
+.idea/
+*.swp
+.DS_Store
+
+# Editor extension
+.qodo/

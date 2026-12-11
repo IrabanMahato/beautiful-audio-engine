@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 268"
+     width="1000" height="268" role="img"
+     aria-label="Installing Beautiful Audio Engine on a local machine">
+  <title>Local installation</title>
+
+  <style>
+    .win     { fill: #0b0f14; }
+    .bar     { fill: #11181f; }
+    .barline { stroke: #1c2630; stroke-width: 1; }
+    .wtitle  { font: 600 12.5px ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+                fill: #6e7b8b; letter-spacing: .6px; }
+    .dollar  { font: 400 14.5px ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+                fill: #ffe680; }
+    .cmd     { font: 400 14.5px ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+                fill: #9bf6a4; }
+    .out     { font: 400 14.5px ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+                fill: #5e6b7a; }
+    .bae     { font: 600 14.5px ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+                fill: #9bf6a4; }
+    .caret   { fill: #9bf6a4; }
+    .cover   { fill: #0b0f14; }
+
+    .l0 { animation: show0 15.0s linear infinite; opacity: 0; }
+    @keyframes show0 { 0%,3.333% { opacity:0 } 3.5330000000000004%,100% { opacity:1 } }
+    .c0 { animation: type0 15.0s steps(68, end) infinite; opacity: 0; }
+    @keyframes type0 {
+      0%,3.333% { transform: translateX(0); opacity: 0 }
+      3.343% { transform: translateX(0); opacity: 1 }
+      22.373% { transform: translateX(584.8px); opacity: 1 }
+      22.383000000000003%,100% { transform: translateX(584.8px); opacity: 0 }
+    }
+    .l1 { animation: show1 15.0s linear infinite; opacity: 0; }
+    @keyframes show1 { 0%,25.373% { opacity:0 } 25.573%,100% { opacity:1 } }
+    .c1 { animation: type1 15.0s steps(25, end) infinite; opacity: 0; }
+    @keyframes type1 {
+      0%,25.373% { transform: translateX(0); opacity: 0 }
+      25.383000000000003% { transform: translateX(0); opacity: 1 }
+      32.373% { transform: translateX(215.0px); opacity: 1 }
+      32.382999999999996%,100% { transform: translateX(215.0px); opacity: 0 }
+    }
+    .l2 { animation: show2 15.0s linear infinite; opacity: 0; }
+    @keyframes show2 { 0%,35.373% { opacity:0 } 35.573%,100% { opacity:1 } }
+    .c2 { animation: type2 15.0s steps(47, end) infinite; opacity: 0; }
+    @keyframes type2 {
+      0%,35.373% { transform: translateX(0); opacity: 0 }
+      35.382999999999996% { transform: translateX(0); opacity: 1 }
+      48.533% { transform: translateX(404.2px); opacity: 1 }
+      48.543%,100% { transform: translateX(404.2px); opacity: 0 }
+    }
+    .l3 { animation: show3 15.0s linear infinite; opacity: 0; }
+    @keyframes show3 { 0%,51.533% { opacity:0 } 51.733000000000004%,100% { opacity:1 } }
+    .c3 { animation: type3 15.0s steps(23, end) infinite; opacity: 0; }
+    @keyframes type3 {
+      0%,51.533% { transform: translateX(0); opacity: 0 }
+      51.543% { transform: translateX(0); opacity: 1 }
+      57.973% { transform: translateX(197.8px); opacity: 1 }
+      57.983%,100% { transform: translateX(197.8px); opacity: 0 }
+    }
+    .l4 { animation: show4 15.0s linear infinite; opacity: 0; }
+    @keyframes show4 { 0%,60.973% { opacity:0 } 61.173%,100% { opacity:1 } }
+    .l5 { animation: show5 15.0s linear infinite; opacity: 0; }
+    @keyframes show5 { 0%,64.973% { opacity:0 } 65.173%,100% { opacity:1 } }
+    .c5 { animation: type5 15.0s steps(31, end) infinite; opacity: 0; }
+    @keyframes type5 {
+      0%,64.973% { transform: translateX(0); opacity: 0 }
+      64.983% { transform: translateX(0); opacity: 1 }
+      73.653% { transform: translateX(266.6px); opacity: 1 }
+      73.66300000000001%,100% { transform: translateX(266.6px); opacity: 0 }
+    }
+    .l6 { animation: show6 15.0s linear infinite; opacity: 0; }
+    @keyframes show6 { 0%,76.653% { opacity:0 } 76.85300000000001%,100% { opacity:1 } }
+  </style>
+
+  <rect class="win" x="0" y="0" width="1000" height="268" rx="12"/>
+  <path class="bar" d="M0 12 a12 12 0 0 1 12 -12 h976 a12 12 0 0 1 12 12 v30 h-1000 z"/>
+  <line class="barline" x1="0" y1="42" x2="1000" y2="42"/>
+  <circle cx="24" cy="21" r="5.5" fill="#ff6058"/>
+  <circle cx="44" cy="21" r="5.5" fill="#ffbd2e"/>
+  <circle cx="64" cy="21" r="5.5" fill="#28ca42"/>
+  <text class="wtitle" x="500" y="26" text-anchor="middle">beautiful-audio-engine &#8212; local setup</text>
+
+  <g class="l0">
+    <text class="dollar" x="30" y="86">$</text>
+    <text class="cmd" x="47.2" y="86" textLength="584.8" lengthAdjust="spacing">git clone https://github.com/IrabanMahato/beautiful-audio-engine.git</text>
+  </g>
+  <g class="c0" transform="translate(47.2,0)">
+    <rect class="caret" x="0" y="73" width="8.6" height="17"/>
+    <rect class="cover" x="8.6" y="71" width="1000" height="21"/>
+  </g>
+  <g class="l1">
+    <text class="dollar" x="30" y="111">$</text>
+    <text class="cmd" x="47.2" y="111" textLength="215.0" lengthAdjust="spacing">cd beautiful-audio-engine</text>
+  </g>
+  <g class="c1" transform="translate(47.2,0)">
+    <rect class="caret" x="0" y="98" width="8.6" height="17"/>
+    <rect class="cover" x="8.6" y="96" width="1000" height="21"/>
+  </g>
+  <g class="l2">
+    <text class="dollar" x="30" y="136">$</text>
+    <text class="cmd" x="47.2" y="136" textLength="404.2" lengthAdjust="spacing">python -m venv venv &amp;&amp; source venv/bin/activate</text>
+  </g>
+  <g class="c2" transform="translate(47.2,0)">
+    <rect class="caret" x="0" y="123" width="8.6" height="17"/>
+    <rect class="cover" x="8.6" y="121" width="1000" height="21"/>
+  </g>
+  <g class="l3">
+    <text class="dollar" x="30" y="161">$</text>
+    <text class="cmd" x="47.2" y="161" textLength="197.8" lengthAdjust="spacing">pip install -e ".[dev]"</text>
+  </g>
+  <g class="c3" transform="translate(47.2,0)">
+    <rect class="caret" x="0" y="148" width="8.6" height="17"/>
+    <rect class="cover" x="8.6" y="146" width="1000" height="21"/>
+  </g>
+  <g class="l4">
+    <text class="out" x="30" y="186" textLength="395.6" lengthAdjust="spacing">   Successfully installed beautifulaudio-0.1.0</text>
+  </g>
+  <g class="l5">
+    <text class="dollar" x="30" y="211">$</text>
+    <text class="cmd" x="47.2" y="211" textLength="266.6" lengthAdjust="spacing">python -m beautifulaudio jaanch</text>
+  </g>
+  <g class="c5" transform="translate(47.2,0)">
+    <rect class="caret" x="0" y="198" width="8.6" height="17"/>
+    <rect class="cover" x="8.6" y="196" width="1000" height="21"/>
+  </g>
+  <g class="l6">
+    <text class="bae" x="30" y="236" textLength="567.6" lengthAdjust="spacing">   [BAE] setup complete · ffmpeg 7.1.2 · 318 filters · all present</text>
+  </g>
+</svg>

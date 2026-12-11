@@ -1,0 +1,65 @@
+# Copyright (c) 2026 Iraban Mahato
+# SPDX-License-Identifier: Apache-2.0
+#
+# Tests run on every push and pull request.
+#
+# Three Python versions, because the bot can end up on any VPS and the
+# Python there will not be the one used here.
+
+name: test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.11", "3.12", "3.13"]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+
+      # Without ffmpeg roughly half the tests skip, so it goes in first.
+      # Ordinary Ubuntu builds carry every required filter.
+      - name: Install ffmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          ffmpeg -version | head -1
+
+      - name: Install the library
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+
+      # This runs first, so we know whether this runner's ffmpeg has
+      # everything. If something is missing here, the reason behind any
+      # later test failure is obvious.
+      - name: Probe ffmpeg
+        run: python -m beautifulaudio jaanch
+
+      - name: Run tests
+        run: python -m pytest tests -q
+
+  # Whether the code is importable at all - the fastest check there is,
+  # so it sits in its own job and answers first.
+  compile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m compileall -q beautifulaudio
+      - run: pip install numpy && python -c "import beautifulaudio; print(beautifulaudio.__version__)"
