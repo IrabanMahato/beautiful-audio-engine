@@ -40,8 +40,25 @@ def _bass(m: Measurement, config: Config, db: float, wet: float, naam: str) -> s
         kam = 1.0
         if m.spectrum.sub_energy > 0.025:
             kam = 0.55
+
+        # DHYAN: asubboost me wet sirf 0 se 1 ke beech chalta hai. Seema se
+        # bahar ki keemat par ffmpeg poore filter_complex ko "Numerical
+        # result out of range" keh kar thukra deta hai - yani gaana bilkul
+        # nahi bajta.
+        #
+        # Yahi keeda chain/low.py me bhi tha aur wahan theek kiya gaya tha,
+        # par ye doosri jagah chhoot gayi thi. 'monster' star yahan 1.30
+        # maangta hai; jab gaane me sub pehle se kam ho (kam = 1.0) to
+        # seedhe 1.300 nikalta tha aur gaana ruk jata tha. Jis gaane me sub
+        # bharpoor hota (kam = 0.55 -> 0.715) usme chal jata tha - isi liye
+        # jaanch me bhi chhupa raha.
+        #
+        # Isliye yahan seema par rok lagti hai. Monster ki extra taakat
+        # EQ se aati hai (monster_db strong_db se zyada hai), wet se nahi.
+        asli_wet = min(wet * kam, 1.0)
+
         hisse.append(
-            f"asubboost=dry=1:wet={wet * kam:.3f}:decay=0.68:feedback=0.80:"
+            f"asubboost=dry=1:wet={asli_wet:.3f}:decay=0.68:feedback=0.80:"
             f"cutoff=100:slope=0.6:delay=20"
         )
 

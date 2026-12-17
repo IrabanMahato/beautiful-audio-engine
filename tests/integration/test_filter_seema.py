@@ -105,3 +105,57 @@ def test_baat_aur_kamzor_source_par_bhi_chain_chalti_hai(baat, naap_baat, ghatiy
         fc, _ = builder.banao(m, p)
         chala, galti = chala_kar_dekho(src, fc)
         assert chala, galti
+
+
+# ---------------------------------------------------------------------------
+# JIS GAANE ME SUB HAI HI NAHI
+# ---------------------------------------------------------------------------
+# Upar ki jaanchein 'gaana' fixture par chalti hain, jiska sub_energy 0.08 ke
+# aas-paas hai. studio/tone.py me seema 0.025 hai: usse upar wet aadha kar
+# diya jata hai. Yani upar ki har jaanch hamesha AADHE wet wala raasta hi
+# chalati thi, poore wet wala kabhi nahi.
+#
+# Isi wajah se bass_monster ka keeda chhupa raha. Wahan wet 1.30 maanga ja
+# raha tha; sub wale gaane par wo 0.715 ban jata tha (seema ke andar, paas),
+# par bina sub wale gaane par poora 1.300 nikalta tha - aur asubboost me wet
+# ki hadd 1.0 hai, to ffmpeg poori chain thukra deta tha.
+#
+# 'baat' fixture ka sub_energy 0.002 hai - yani wahi doosra raasta. Isliye
+# ab har effect aur har preset dono tarah ke gaano par chalte hain.
+
+def test_bina_sub_wale_gaane_par_har_bass_star_chalta_hai(baat, naap_baat):
+    """Yahan wet aadha nahi hota - poora nikalta hai. Monster yahin toota tha."""
+    assert naap_baat.spectrum.sub_energy <= 0.025, (
+        "ye fixture ab sub wala ho gaya hai - jaanch ka matlab khatam. "
+        "Koi aisa source chahiye jiska sub_energy 0.025 se kam ho."
+    )
+    p = profile.faisla(naap_baat)
+    for star in ("gentle", "strong", "monster"):
+        fc, _ = builder.banao(naap_baat, p, bass_level=star)
+        chala, galti = chala_kar_dekho(baat, fc)
+        assert chala, f"bina sub wale gaane par bass '{star}' ruk gaya:\n{galti}"
+
+
+def test_bina_sub_wale_gaane_par_har_effect_chalta_hai(baat, naap_baat):
+    p = profile.faisla(naap_baat)
+    bure = []
+    for e in rack.sab():
+        extra, _ = rack.banao([e.naam], naap_baat)
+        fc, _ = builder.banao(naap_baat, p, extra=extra)
+        chala, galti = chala_kar_dekho(baat, fc)
+        if not chala:
+            bure.append(f"{e.naam}: {galti[-150:]}")
+    assert not bure, "bina sub wale gaane par ye effect nahi chale:\n" + "\n".join(bure)
+
+
+def test_bina_sub_wale_gaane_par_har_preset_chalta_hai(baat, naap_baat):
+    """'club' preset isi me se nikalta hai - DJ Special + Bass Monster."""
+    p = profile.faisla(naap_baat)
+    bure = []
+    for pr in presets.sab_preset():
+        extra, _ = rack.banao(pr.effects, naap_baat, taakat=pr.taakat)
+        fc, _ = builder.banao(naap_baat, p, extra=extra)
+        chala, galti = chala_kar_dekho(baat, fc)
+        if not chala:
+            bure.append(f"{pr.naam}: {galti[-150:]}")
+    assert not bure, "bina sub wale gaane par ye preset nahi chale:\n" + "\n".join(bure)

@@ -4,7 +4,7 @@
 
 [![Python](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/)
 [![License](https://img.shields.io/badge/license-Apache%202.0-green.svg)](LICENSE)
-[![Tests](https://img.shields.io/badge/tests-522%20passing-brightgreen.svg)](tests/)
+[![Tests](https://img.shields.io/badge/tests-525%20passing-brightgreen.svg)](tests/)
 [![ffmpeg](https://img.shields.io/badge/ffmpeg-required-orange.svg)](https://ffmpeg.org/)
 
 [Getting started](docs/01-getting-started.md) ·
@@ -323,7 +323,7 @@ beautifulaudio/
 └── errors.py     errors - all from one root
 ```
 
-**80 files**, **522 tests**.
+**80 files**, **525 tests**.
 
 ---
 
